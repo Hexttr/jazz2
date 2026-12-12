@@ -5,6 +5,7 @@
     "text": "Изысканная кухня, мягкий свет, уютный интерьер и джазовые мелодии, которые льются как вино",
     "image": "/images/hero.jpg",
     "logo": "/images/logo.png",
+    "snow": true,
     "newYear": {
       "enabled": true,
       "label": "Новогодние корпоративы",

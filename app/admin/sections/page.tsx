@@ -112,7 +112,7 @@ export default function AdminSectionsPage() {
   function updateSection(
     key: string,
     field: string,
-    value: string | string[] | number | Record<string, unknown>[] | undefined
+    value: string | string[] | number | boolean | Record<string, unknown>[] | undefined
   ) {
     setSections((s) => {
       if (!s) return s
@@ -422,6 +422,19 @@ export default function AdminSectionsPage() {
                                   checked={promo.enabled}
                                   onCheckedChange={(checked) => updateHeroPromo({ enabled: checked })}
                                   aria-label="Показывать новогодние корпоративы на первом экране"
+                                />
+                              </div>
+                              <div className="flex items-center justify-between gap-4 border-t border-white/10 pt-3">
+                                <div className="space-y-1">
+                                  <p className="font-medium">Снежинки</p>
+                                  <p className="text-sm text-muted-foreground">
+                                    Лёгкий снег поверх страницы. Не перекрывает кнопки. Выключите вместе с праздниками.
+                                  </p>
+                                </div>
+                                <Switch
+                                  checked={block.snow !== false}
+                                  onCheckedChange={(checked) => updateSection(openSection, "snow", checked)}
+                                  aria-label="Показывать снежинки на сайте"
                                 />
                               </div>
                               <div className="grid gap-4 sm:grid-cols-2">
