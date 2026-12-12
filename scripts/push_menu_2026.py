@@ -55,6 +55,23 @@ if "Помидоры с лакомкой" not in names or "Куриные отб
     raise SystemExit("new dishes missing")
 if "sections" not in data or "hero" not in data["sections"]:
     raise SystemExit("sections missing")
+hero = data["sections"]["hero"]
+current = hero.get("newYear")
+if not isinstance(current, dict):
+    hero["newYear"] = {
+        "enabled": True,
+        "label": "Новогодние корпоративы",
+        "dates": "с 15 по 30 декабря",
+        "note": "Алкоголь в стоимость не входит — можно привезти свой",
+        "button": "Забронировать зал",
+        "halls": [
+            {"name": "Банкетный зал", "kind": "", "price": "5 000 ₽", "detail": "с гостя, с программой"},
+            {"name": "Малый зал", "kind": "", "price": "4 500 ₽", "detail": "с гостя, с программой"},
+        ],
+    }
+else:
+    current["enabled"] = True
+print("newYear", hero["newYear"].get("enabled"))
 con.execute("UPDATE kv SET value = ? WHERE key = ?", (json.dumps(data, ensure_ascii=False), "app_content"))
 con.commit()
 print("OK", len(names_before), len(names))
@@ -79,7 +96,7 @@ def main() -> None:
             "systemctl stop jazz2; "
             "python3 /tmp/apply_menu_2026_remote.py; "
             "status=$?; "
-            "if [ $status -eq 0 ]; then rm -rf /var/www/jazz2-app/.next/cache; fi; "
+            "if [ $status -eq 0 ]; then rm -rf /var/www/jazz2-app/.next/cache /var/www/jazz2-app/.next/server/app/index.html /var/www/jazz2-app/.next/server/app/index.rsc /var/www/jazz2-app/.next/server/app/index.meta; fi; "
             "systemctl start jazz2; "
             "systemctl is-active jazz2; "
             "exit $status"

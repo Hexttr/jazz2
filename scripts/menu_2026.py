@@ -76,7 +76,7 @@ def apply_menu(dishes: list[dict]) -> list[dict]:
                     "description": "Помидоры с сырным соусом",
                     "portion": "1/200 (5 шт.)",
                     "price": "500",
-                    "image": "/images/menu/cuts-07-pomidory-lakomka.jpg",
+                    "image": "/images/menu/cuts-07-pomidory-lakomka-2.jpg",
                 }
             )
         elif dish_id == "salads-14":
